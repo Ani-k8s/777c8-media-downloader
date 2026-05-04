@@ -1,0 +1,85 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #050816;
+  --surface: rgba(15, 23, 40, 0.84);
+  --surface-strong: rgba(22, 33, 58, 0.92);
+  --border: rgba(147, 197, 253, 0.15);
+  --accent: #2bfcca;
+  --accent-blue: #14b8ff;
+  --text: #e5eefc;
+  --muted: #8ea4c6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: "Outfit", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(20, 184, 255, 0.2), transparent 28%),
+    radial-gradient(circle at 20% 80%, rgba(43, 252, 202, 0.12), transparent 24%),
+    linear-gradient(180deg, #060916 0%, #050816 42%, #040611 100%);
+}
+
+a {
+  color: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@layer components {
+  .brand-font {
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  .glass-panel {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+      var(--surface);
+    border: 1px solid var(--border);
+    box-shadow:
+      0 0 0 1px rgba(43, 252, 202, 0.04),
+      0 18px 50px rgba(6, 9, 22, 0.45);
+    backdrop-filter: blur(20px);
+  }
+
+  .field-shell {
+    @apply flex flex-col gap-2;
+  }
+
+  .field-label {
+    @apply text-sm font-medium text-copy;
+  }
+
+  .field-input {
+    @apply w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-copy outline-none transition duration-200 placeholder:text-muted/70 focus:border-accent/60 focus:bg-white/[0.06] focus:ring-4 focus:ring-accent/10 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .action-button {
+    @apply inline-flex items-center justify-center rounded-full border border-accent/35 bg-[linear-gradient(135deg,_rgba(43,252,202,0.24),_rgba(20,184,255,0.24))] px-5 py-3 text-sm font-semibold text-copy shadow-lg shadow-cyan-950/30 transition duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-cyan-900/40 disabled:translate-y-0 disabled:cursor-not-allowed disabled:border-white/10 disabled:bg-white/[0.06] disabled:text-muted disabled:shadow-none;
+  }
+
+  .action-button-secondary {
+    @apply border-white/10 bg-white/[0.05] text-copy hover:border-accentBlue/40 hover:bg-accentBlue/10;
+  }
+
+  .pill-badge {
+    @apply rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.24em] text-accent;
+  }
+}
